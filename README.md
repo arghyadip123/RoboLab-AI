@@ -19,6 +19,18 @@ RoboLab AI combines autonomous navigation, virtual engineering experiments, prog
 | Learning | Six practical concept modules, keyword-based concept assistant and six-question quiz |
 | Analytics | Guest progress, registered accounts, local database persistence, teacher reporting and JSON export |
 
+## Technology stack
+
+| Layer | Technology |
+|---|---|
+| Interface | HTML5, CSS3, JavaScript ES modules |
+| Rendering | Canvas, perspective projection, 3D coordinates |
+| Navigation | A* and Dijkstra algorithms |
+| Backend | Python, FastAPI, Uvicorn |
+| Storage | SQLite |
+| Vision | Webcam color-marker segmentation |
+| Testing | Node.js test runner, Python unittest, FastAPI TestClient |
+
 ## Quick start (Windows)
 
 Install Python 3.10 or newer, with Python added to PATH. Extract the archive, open a terminal in the project folder and run these commands **one at a time**:
@@ -84,29 +96,77 @@ Browser checks were performed by loading the same frontend sources as inline con
 - Programming templates insert text; they are not a drag-and-drop visual language.
 - Designed for a trusted local environment, not hardened for public hosting. Public deployment requires HTTPS, secure cookies, rate limits, stronger account administration, access controls and deployment testing. Learning activity totals are client-reported and not suitable for high-stakes assessment.
 
-## Repository
+## Project structure
 
 ```text
-RoboLab_AI/
-  app/main.py
-  static/index.html
-  static/style.css
-  static/engine.js
-  static/scene.js
-  static/learning.js
-  static/main.js
-  tests/engine.test.js
-  tests/api_test.py
-  requirements.txt
-  package.json
-  run.py
-  start_windows.bat
-  README.md
-  preview.png
-  .gitignore
+RoboLab-AI/
+├── app/
+│   └── main.py
+├── static/
+│   ├── index.html
+│   ├── style.css
+│   ├── engine.js
+│   ├── scene.js
+│   ├── learning.js
+│   └── main.js
+├── tests/
+│   ├── engine.test.js
+│   └── api_test.py
+├── screenshots/
+│   ├── autonomous-navigation.png
+│   ├── electronics-lab.png
+│   ├── drone-simulator.png
+│   ├── learning-modules.png
+│   ├── knowledge-check.png
+│   └── progress-dashboard.png
+├── .gitignore
+├── package.json
+├── requirements.txt
+├── run.py
+├── start_windows.bat
+├── preview.png
+└── README.md
 ```
 
-The SQLite database is created on first use under `data/`, which is excluded from Git. Do not commit personal account data or setup keys. Suggested repository name: `robolab-ai`.
+The SQLite database is created on first use under `data/`, which is excluded from Git. Do not commit personal account data or setup keys.
+
+## Screenshot gallery
+
+### Autonomous navigation
+
+A* and Dijkstra route planning and obstacle-aware movement.
+
+![Autonomous navigation](screenshots/autonomous-navigation.png)
+
+### Electronics lab
+
+Interactive circuit models and Arduino reference sketches.
+
+![Electronics lab](screenshots/electronics-lab.png)
+
+### Drone flight simulator
+
+Virtual flight controls, altitude and landing missions.
+
+![Drone flight simulator](screenshots/drone-simulator.png)
+
+### Learning modules
+
+Interactive robotics and STEAM concepts.
+
+![Learning modules](screenshots/learning-modules.png)
+
+### Knowledge check
+
+Quiz questions, scoring and feedback.
+
+![Knowledge check](screenshots/knowledge-check.png)
+
+### Progress dashboard
+
+Activity summaries and learning progress.
+
+![Progress dashboard](screenshots/progress-dashboard.png)
 
 ## Project summary
 
