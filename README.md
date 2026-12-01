@@ -2,6 +2,8 @@
 
 A local full-stack platform for interactive 3D robotics, graph-search visualization, virtual electronics, drone navigation, computer-vision marker tracking and measured simulation performance.
 
+![RoboLab AI v3.0 robotics workspace](preview.png)
+
 ## Features
 
 | Module | Capability |
@@ -100,7 +102,59 @@ python -m pip install httpx
 python -m unittest discover -s tests -p "*_test.py"
 ```
 
-The automated tests cover search correctness, invalid/unreachable endpoints, sensor behavior, programming, circuits, benchmark measurements, telemetry summaries, CSV serialization, authentication, authorization and persistence. The built-in testing lab uses the same engine functions. Run the browser and end-to-end checks locally before deployment.
+The automated tests cover search correctness, invalid/unreachable endpoints, sensor behavior, programming, circuits, benchmark measurements, telemetry summaries, CSV serialization, authentication, authorization and persistence. The built-in testing lab uses the same engine functions. The v3.0 frontend was exercised in Chromium with the published modules loaded inline; the autonomous route, drone landing, 25 validation checks, benchmarks and CSV/JSON downloads completed. This browser check did not verify live backend synchronization or webcam marker tracking. Run end-to-end checks locally before deployment.
+
+## Screenshot gallery
+
+The following images show the v3.0 workspace during actual demonstrations.
+
+### Autonomous navigation
+
+Target reached in 14 grid moves with zero blocked moves in the default scenario.
+
+![Autonomous navigation](screenshots/autonomous-navigation.png)
+
+### Electronics lab
+
+Virtual push-button LED and measured idealized circuit values.
+
+![Electronics lab](screenshots/electronics-lab.png)
+
+### Drone flight lab
+
+Completed landing mission with flight telemetry.
+
+![Drone simulator](screenshots/drone-simulator.png)
+
+### Vision control
+
+Live webcam preview on a local installation. Robot control is disabled in this capture; no marker is detected.
+
+![Vision control](screenshots/vision-control.png)
+
+### Algorithm visualizer
+
+Search exploration, route trace and four-algorithm benchmark.
+
+![Algorithm visualizer](screenshots/algorithm-visualizer.png)
+
+### Simulation testing lab
+
+The deterministic validation suite reports 25 of 25 checks passed.
+
+![Simulation testing](screenshots/simulation-testing.png)
+
+### Simulation analytics
+
+Recorded navigation metrics and latest benchmark results.
+
+![Simulation analytics](screenshots/simulation-analytics.png)
+
+### Performance reports
+
+Recorded simulation events with CSV and JSON export controls.
+
+![Performance reports](screenshots/performance-reports.png)
 
 ## Project structure
 
@@ -119,6 +173,8 @@ RoboLab-AI/
 │   ├── engine.test.js
 │   ├── engineering.test.js
 │   └── api_test.py
+├── screenshots/          # Module demonstrations
+├── preview.png
 ├── .gitignore
 ├── package.json
 ├── requirements.txt
