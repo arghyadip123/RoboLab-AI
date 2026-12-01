@@ -1,0 +1,16 @@
+import {maps,key,N,plan,validRoute,sense,blocked,circuit} from './engine.js';
+export const algorithms={astar:'A*',dijkstra:'Dijkstra',bfs:'BFS',dfs:'DFS'};
+export function scenario(name){let m=name==='blocked'?{start:[0,0],goal:[9,9],walls:[[1,0],[0,1]]}:maps[name];if(!m)throw Error('Unknown scenario');return {...m,walls:new Set(m.walls.map(p=>key(...p)))};}
+export function benchmark(name,iterations=50){const m=scenario(name),optimal=plan(m.start,m.goal,m.walls,'bfs');return Object.keys(algorithms).map(algorithm=>{let r;const start=performance.now();for(let i=0;i<iterations;i++)r=plan(m.start,m.goal,m.walls,algorithm);const ms=(performance.now()-start)/iterations;return {kind:'benchmark',algorithm,scenario:name,status:r.found?'route_found':'no_route',steps:null,collisions:null,elapsed_ms:ms,planned_steps:r.found?r.path.length:null,explored:r.explored,efficiency:r.found&&optimal.found?(r.path.length?100*optimal.path.length/r.path.length:100):null};});}
+export function runSuite(){let tests=[];const check=(name,fn)=>{try{const ok=Boolean(fn());tests.push({name,passed:ok,detail:ok?'Passed':'Unexpected result'});}catch(e){tests.push({name,passed:false,detail:e.message});}};
+for(const name of ['warehouse','maze','open','blocked']){const m=scenario(name);for(const algorithm of Object.keys(algorithms))check(name+' / '+algorithms[algorithm],()=>{const r=plan(m.start,m.goal,m.walls,algorithm);return name==='blocked'?!r.found&&r.path.length===0:r.found&&validRoute(m.start,m.goal,m.walls,r,N);});}
+for(const name of ['warehouse','maze','open'])check(name+' / shortest-path agreement',()=>{const m=scenario(name),p=['astar','dijkstra','bfs'].map(a=>plan(m.start,m.goal,m.walls,a));return p.every(r=>r.found&&r.path.length===p[0].path.length);});
+check('Start equals target',()=>{const r=plan([2,2],[2,2],new Set());return r.found&&r.path.length===0;});
+check('Obstacle collision guard',()=>blocked(2,3,new Set(['2,3']))&&!blocked(2,2,new Set(['2,3'])));
+check('Arena boundary guard',()=>blocked(-1,0,new Set())&&blocked(10,0,new Set()));
+check('Directional virtual sensor',()=>sense({x:1,z:2,dir:0},new Set(['1,1']))===5);
+check('LED current limit',()=>circuit('button',{button:true,resistance:100}).warning&&!circuit('button',{button:true,resistance:220}).warning);
+check('Unpowered circuit',()=>circuit('blink',{power:false}).current===0);return tests;}
+export function summarize(records){const runs=records.filter(r=>r.kind==='autonomous'||r.kind==='program'),auto=runs.filter(r=>r.kind==='autonomous'),eff=auto.filter(r=>r.status==='reached'&&Number.isFinite(r.efficiency));return {runs:runs.length,distance:runs.reduce((s,r)=>s+(r.steps||0)*10,0),collisions:runs.reduce((s,r)=>s+(r.collisions||0),0),rate:auto.length?100*auto.filter(r=>r.status==='reached').length/auto.length:null,efficiency:eff.length?eff.reduce((s,r)=>s+r.efficiency,0)/eff.length:null};}
+const fields=['at','kind','algorithm','scenario','status','steps','collisions','elapsed_ms','planned_steps','explored','efficiency','passed','total'];
+export function toCSV(records){const q=v=>'"'+String(v??'').replaceAll('"','""')+'"';return [fields.join(','),...records.map(r=>fields.map(k=>q(r[k])).join(','))].join('\r\n');}

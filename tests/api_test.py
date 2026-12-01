@@ -13,6 +13,11 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.c.get('/api/classroom').status_code,403)
         self.assertEqual(self.c.put('/api/progress',json={'lessons':['robotics'],'quiz':5}).status_code,200)
         self.assertEqual(self.c.get('/api/progress').json()['quiz'],5)
+        record={'at':'2026-01-01T00:00:00Z','kind':'autonomous','algorithm':'astar','scenario':'warehouse','status':'reached','steps':14,'collisions':0,'elapsed_ms':100,'efficiency':100}
+        payload={'quiz':5,'runs':1,'records':[record]}
+        self.assertEqual(self.c.put('/api/progress',json=payload).status_code,200)
+        self.assertEqual(self.c.get('/api/progress').json()['records'][0]['steps'],14)
+        self.assertEqual(self.c.put('/api/progress',json={'records':[{**record,'steps':-1}]}).status_code,422)
         self.assertEqual(self.c.post('/api/logout').status_code,200)
         self.assertEqual(self.c.get('/api/progress').status_code,401)
         self.assertEqual(self.c.post('/api/login',json={'name':'Student','password':'wrongpass'}).status_code,401)

@@ -1,1 +1,9 @@
-{"name":"robolab-ai","version":"2.0.0","private":true,"type":"module","scripts":{"test":"node --test tests/engine.test.js"}}
+{
+  "name": "robolab-ai",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/engine.test.js tests/engineering.test.js"
+  }
+}
